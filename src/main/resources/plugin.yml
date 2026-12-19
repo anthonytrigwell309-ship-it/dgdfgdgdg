@@ -1,0 +1,41 @@
+name: VexomExtras
+version: 1.0.0
+main: com.vexomsmp.vexomextras.VexomExtrasPlugin
+api-version: '1.20'
+author: VexmSMP
+description: VexomSMP all-in-one - DeathPoint respawn and a basic anti-cheat guard.
+
+softdepend: [VexomCrates]
+
+commands:
+  vexomextras:
+    description: Reload VexomExtras' config.
+    usage: /vexomextras reload
+    aliases: [vextras]
+    permission: vexomextras.admin
+  deathpoint:
+    description: Set where players respawn after dying in this world.
+    usage: /deathpoint [clear]
+    permission: vexomextras.admin
+  guard:
+    description: Anti-cheat alerts and violations.
+    usage: /guard <alerts|vl|reset> [player]
+    permission: vexomextras.guard
+  vex:
+    description: Staff tools - /vex sus lists flagged players (click to teleport).
+    usage: /vex <sus|tp|back> [player]
+    permission: vexomextras.guard
+
+permissions:
+  vexomextras.admin:
+    description: Reload VexomExtras.
+    default: op
+  vexomextras.guard:
+    description: Use /guard.
+    default: op
+  vexomextras.alerts:
+    description: Receive anti-cheat alerts.
+    default: op
+  vexomextras.guard.bypass:
+    description: Ignored by the guard checks.
+    default: false

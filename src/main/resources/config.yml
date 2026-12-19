@@ -1,0 +1,48 @@
+# ============================================================
+#  DeathPoint - stand where you want people to respawn and run /deathpoint.
+#  Anyone who dies in THAT world respawns there. (/deathpoint clear removes it.)
+# ============================================================
+death-point:
+  enabled: true
+  world: "spawnworld"     # fallback world (its /setworldspawn point) if you haven't run /deathpoint
+  debug: false            # true = log death/respawn info to the console
+  effects: true           # portal spiral + teleport sound after respawning
+  title: true             # "YOU DIED / Back at spawn" title
+
+# ============================================================
+#  Guard - BASIC alert-only anti-cheat checks. Thresholds are far above vanilla limits.
+#  Use alongside a real anti-cheat such as GrimAC; it does not replace one.
+#  Staff need vexomextras.alerts to see alerts. /guard alerts toggles them.
+#  Add punish-commands (e.g. ["kick %player% Cheating"]) only once you trust the numbers.
+# ============================================================
+guard:
+  enabled: true
+  ignore-creative: true
+  # What happens when staff click a name in /vex sus (or run /vex tp <player>).
+  sus:
+    gamemode: SPECTATOR      # gamemode staff are put in (NONE = leave it alone)
+    run-commands: []         # commands run AS the staff member after teleporting.
+                             # e.g. ["sm"] if you use a staff-mode plugin. %target% = the suspect
+  alert-format: "&8[&cGuard&8] &f%player% &7failed &c%check% &7(VL %vl%) &8%info%"
+  checks:
+    reach:                   # hitting a player/mob from too far away
+      enabled: true
+      max-distance: 6.0      # vanilla is 3.0
+      cancel-hit: true
+      punish-vl: 0           # 0 = never punish automatically
+      punish-commands: []
+    block-reach:             # breaking blocks from too far away
+      enabled: true
+      max-distance: 7.0      # vanilla is about 4.5
+      cancel: true
+      punish-vl: 0
+      punish-commands: []
+    autoclicker:             # arm swings per second
+      enabled: true
+      max-cps: 30
+      punish-vl: 0
+      punish-commands: []
+    bad-pitch:               # head angle past straight up/down (impossible)
+      enabled: true
+      punish-vl: 0
+      punish-commands: []
